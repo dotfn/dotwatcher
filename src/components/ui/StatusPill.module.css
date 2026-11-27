@@ -1,0 +1,85 @@
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 26px;
+  max-width: 100%;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.18),
+    inset 0 -1px 0 oklch(0 0 0 / 0.30),
+    0 3px 10px oklch(0.04 0.005 260 / 0.38);
+}
+
+.statusPillBtn {
+  pointer-events: auto;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.statusPillBtn:hover {
+  transform: translateY(-1px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+.statusPillBtn:active {
+  transform: scale(0.96);
+}
+
+.statusPill svg {
+  flex-shrink: 0;
+}
+
+.watching {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-watching-bg) 88%, white 12%) 0%,
+    var(--status-watching-bg) 100%
+  );
+  color: var(--status-watching-text);
+  border-color: var(--status-watching-border);
+}
+
+.planned {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-planned-bg) 88%, white 12%) 0%,
+    var(--status-planned-bg) 100%
+  );
+  color: var(--status-planned-text);
+  border-color: var(--status-planned-border);
+}
+
+.completed {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-completed-bg) 88%, white 12%) 0%,
+    var(--status-completed-bg) 100%
+  );
+  color: var(--status-completed-text);
+  border-color: var(--status-completed-border);
+}
+
+.dropped {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-dropped-bg) 88%, white 12%) 0%,
+    var(--status-dropped-bg) 100%
+  );
+  color: var(--status-dropped-text);
+  border-color: var(--status-dropped-border);
+}

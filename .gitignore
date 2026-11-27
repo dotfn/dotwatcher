@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+*.log
+dotwatcher-backup*.json
+dotwatcher_vault.json
+ai_gateway.jsonl
+src-tauri/target
+src-tauri/gen
+audit
+.DS_Store

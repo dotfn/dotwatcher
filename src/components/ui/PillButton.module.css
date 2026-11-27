@@ -1,0 +1,150 @@
+.pill {
+  border-radius: var(--radius-pill);
+  border: 1px solid oklch(1 0 0 / 0.09);
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pill:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.size_xs {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.size_sm {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: 12px;
+}
+
+.size_md {
+  height: 36px;
+  padding: 0 var(--space-4);
+  font-size: 13px;
+}
+
+.size_lg {
+  height: 44px;
+  padding: 0 var(--space-6);
+  font-size: 14px;
+}
+
+.iconOnly {
+  padding: 0;
+}
+
+.iconOnly.size_xs {
+  width: 28px;
+}
+
+.iconOnly.size_sm {
+  width: 32px;
+}
+
+.iconOnly.size_md {
+  width: 36px;
+}
+
+.iconOnly.size_lg {
+  width: 44px;
+}
+
+/* Tactile 3D Variants */
+.variant_glass {
+  background: var(--pill-surface);
+  box-shadow: var(--pill-shadow);
+  color: var(--text-primary);
+}
+
+.variant_glass:hover:not(:disabled) {
+  background: var(--pill-surface-hover);
+  box-shadow: var(--pill-shadow-hover);
+}
+
+.variant_heroGlass {
+  background: var(--hero-pill-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: oklch(1 0 0 / 0.12);
+  box-shadow: var(--hero-pill-shadow);
+  color: var(--hero-text-primary);
+}
+
+.variant_heroGlass:hover:not(:disabled) {
+  background: var(--hero-pill-surface-hover);
+}
+
+.variant_cta {
+  background: linear-gradient(
+    180deg,
+    var(--hero-pill-bg) 0%,
+    oklch(0.88 0.004 260) 100%
+  );
+  border-color: oklch(1 0 0 / 0.45);
+  box-shadow: var(--pill-cta-shadow);
+  color: var(--hero-pill-text);
+  font-weight: 700;
+}
+
+.variant_cta:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.variant_accent {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent-primary) 90%, white 10%) 0%,
+    var(--accent-primary) 100%
+  );
+  border-color: oklch(1 0 0 / 0.18);
+  box-shadow: var(--pill-accent-shadow);
+  color: var(--accent-on-primary);
+}
+
+.variant_completed {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-completed-bg) 90%, white 10%) 0%,
+    var(--status-completed-bg) 100%
+  );
+  border-color: var(--status-completed-border);
+  box-shadow: var(--pill-shadow);
+  color: var(--status-completed-text);
+}
+
+.variant_danger {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--status-dropped-bg) 90%, white 10%) 0%,
+    var(--status-dropped-bg) 100%
+  );
+  border-color: var(--status-dropped-border);
+  box-shadow: var(--pill-shadow);
+  color: var(--status-dropped-text);
+  font-weight: 700;
+}

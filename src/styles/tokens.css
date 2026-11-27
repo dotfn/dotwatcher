@@ -1,0 +1,417 @@
+/* ==========================================================================
+   DotWatcher Design Tokens — macOS Apple TV & System Settings Native Theme
+   100% OKLCH role variables. No raw hex or RGB in component CSS Modules.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --surface-window: oklch(0.12 0.005 260);
+  --surface-sidebar: oklch(0.18 0.008 255);
+  --surface-canvas: oklch(0.15 0.006 260);
+  --surface-canvas-fade-top: oklch(0.15 0.006 260 / 0.94);
+  --surface-canvas-fade-mid: oklch(0.15 0.006 260 / 0.72);
+  --surface-canvas-fade-end: oklch(0.15 0.006 260 / 0);
+  --surface-raised: oklch(0.21 0.008 260);
+  --surface-row-hover: oklch(0.24 0.010 260);
+  --surface-overlay: oklch(0.26 0.010 260);
+  --surface-sunken: oklch(0.13 0.006 260);
+  --surface-backdrop: oklch(0.08 0.005 260 / 0.80);
+
+  /* Hero & Artwork overlays (always dark cinematic backing so white hero text passes >7:1) */
+  --hero-surface-start: oklch(0.14 0.025 250);
+  --hero-surface-mid: oklch(0.20 0.040 235);
+  --hero-surface-end: oklch(0.13 0.012 260);
+  --hero-text-primary: oklch(0.98 0.002 260);
+  --hero-text-secondary: oklch(0.84 0.008 260);
+  --hero-pill-bg: oklch(0.97 0.002 260);
+  --hero-pill-text: oklch(0.14 0.008 260);
+  --hero-glass-bg: oklch(0.24 0.010 260);
+  --hero-glass-border: oklch(0.46 0.012 260);
+
+  /* Artwork Gradient Presets for offline / fallback cards */
+  --art-1-start: oklch(0.26 0.07 245);
+  --art-1-end: oklch(0.14 0.03 260);
+  --art-2-start: oklch(0.27 0.08 165);
+  --art-2-end: oklch(0.14 0.03 190);
+  --art-3-start: oklch(0.28 0.09 30);
+  --art-3-end: oklch(0.14 0.04 15);
+  --art-4-start: oklch(0.28 0.08 75);
+  --art-4-end: oklch(0.14 0.03 55);
+
+  --text-primary: oklch(0.96 0.004 260);
+  --text-secondary: oklch(0.76 0.008 260);
+  --text-muted: oklch(0.63 0.008 260);
+
+  --border-subtle: oklch(0.28 0.008 260);
+  --border-control: oklch(0.52 0.012 260);
+  --border-strong: oklch(0.62 0.014 260);
+
+  --scrollbar-thumb: oklch(0.75 0.005 260 / 0.24);
+  --scrollbar-thumb-hover: oklch(0.85 0.005 260 / 0.44);
+  --scrollbar-thumb-active: oklch(0.92 0.005 260 / 0.58);
+
+  /* macOS traffic lights & System Settings squircle icon colors */
+  --mac-red: oklch(0.65 0.20 25);
+  --mac-yellow: oklch(0.78 0.16 85);
+  --mac-green: oklch(0.72 0.17 148);
+
+  --icon-blue: oklch(0.50 0.19 252);
+  --icon-indigo: oklch(0.49 0.18 285);
+  --icon-orange: oklch(0.51 0.16 50);
+  --icon-green: oklch(0.47 0.14 150);
+  --icon-crimson: oklch(0.50 0.19 22);
+  --icon-gray: oklch(0.42 0.015 260);
+  --icon-fg: oklch(0.99 0 0);
+
+  --status-watching-bg: oklch(0.25 0.05 245);
+  --status-watching-text: oklch(0.86 0.08 245);
+  --status-watching-border: oklch(0.45 0.08 245);
+
+  --status-planned-bg: oklch(0.25 0.04 80);
+  --status-planned-text: oklch(0.86 0.09 80);
+  --status-planned-border: oklch(0.45 0.08 80);
+
+  --status-completed-bg: oklch(0.24 0.05 155);
+  --status-completed-text: oklch(0.86 0.09 155);
+  --status-completed-border: oklch(0.44 0.08 155);
+
+  --status-dropped-bg: oklch(0.24 0.05 25);
+  --status-dropped-text: oklch(0.85 0.09 25);
+  --status-dropped-border: oklch(0.44 0.08 25);
+
+  --shadow-floating: 0 20px 48px oklch(0.05 0.005 260 / 0.65);
+
+  /* Tactile 3D Pill & Surface Volume */
+  --pill-surface: linear-gradient(180deg, oklch(0.28 0.008 260 / 0.92) 0%, oklch(0.22 0.008 260 / 0.96) 100%);
+  --pill-surface-hover: linear-gradient(180deg, oklch(0.32 0.010 260 / 0.96) 0%, oklch(0.25 0.009 260 / 0.98) 100%);
+  --pill-shadow: inset 0 1px 0 oklch(1 0 0 / 0.14), inset 0 -1px 0 oklch(0 0 0 / 0.35), 0 4px 12px oklch(0.04 0.005 260 / 0.36);
+  --pill-shadow-hover: inset 0 1px 0 oklch(1 0 0 / 0.20), inset 0 -1px 0 oklch(0 0 0 / 0.38), 0 6px 16px oklch(0.04 0.005 260 / 0.44);
+  --pill-cta-shadow: inset 0 1px 0 oklch(1 0 0 / 0.65), inset 0 -1px 0 oklch(0 0 0 / 0.14), 0 4px 14px oklch(0.04 0.005 260 / 0.42);
+  --pill-accent-shadow: inset 0 1px 0 oklch(1 0 0 / 0.32), inset 0 -1px 0 oklch(0 0 0 / 0.25), 0 3px 10px oklch(0.04 0.005 260 / 0.32);
+  --hero-pill-surface: linear-gradient(180deg, oklch(0.30 0.010 260 / 0.78) 0%, oklch(0.22 0.010 260 / 0.84) 100%);
+  --hero-pill-surface-hover: linear-gradient(180deg, oklch(0.35 0.012 260 / 0.86) 0%, oklch(0.26 0.010 260 / 0.90) 100%);
+  --hero-pill-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), inset 0 -1px 0 oklch(0 0 0 / 0.38), 0 4px 14px oklch(0.04 0.005 260 / 0.42);
+
+  /* Skeleton shimmer surfaces */
+  --skeleton-base: oklch(0.22 0.008 260);
+  --skeleton-highlight: oklch(0.29 0.010 260);
+  --skeleton-hero-base: oklch(0.24 0.014 255 / 0.65);
+  --skeleton-hero-highlight: oklch(0.34 0.016 255 / 0.82);
+}
+
+[data-theme="light"] {
+  --surface-window: oklch(0.92 0.006 260);
+  --surface-sidebar: oklch(0.95 0.005 260);
+  --surface-canvas: oklch(0.96 0.004 260);
+  --surface-canvas-fade-top: oklch(0.96 0.004 260 / 0.94);
+  --surface-canvas-fade-mid: oklch(0.96 0.004 260 / 0.72);
+  --surface-canvas-fade-end: oklch(0.96 0.004 260 / 0);
+  --surface-raised: oklch(0.995 0.002 260);
+  --surface-row-hover: oklch(0.94 0.006 260);
+  --surface-overlay: oklch(1.0 0 0);
+  --surface-sunken: oklch(0.91 0.006 260);
+  --surface-backdrop: oklch(0.16 0.010 260 / 0.50);
+
+  --hero-surface-start: oklch(0.18 0.030 250);
+  --hero-surface-mid: oklch(0.23 0.045 235);
+  --hero-surface-end: oklch(0.15 0.015 260);
+  --hero-text-primary: oklch(0.98 0.002 260);
+  --hero-text-secondary: oklch(0.85 0.008 260);
+  --hero-pill-bg: oklch(0.98 0.002 260);
+  --hero-pill-text: oklch(0.14 0.008 260);
+  --hero-glass-bg: oklch(0.26 0.010 260);
+  --hero-glass-border: oklch(0.48 0.012 260);
+
+  --art-1-start: oklch(0.28 0.07 245);
+  --art-1-end: oklch(0.16 0.03 260);
+  --art-2-start: oklch(0.28 0.08 165);
+  --art-2-end: oklch(0.16 0.03 190);
+  --art-3-start: oklch(0.29 0.09 30);
+  --art-3-end: oklch(0.16 0.04 15);
+  --art-4-start: oklch(0.29 0.08 75);
+  --art-4-end: oklch(0.16 0.03 55);
+
+  --text-primary: oklch(0.16 0.010 260);
+  --text-secondary: oklch(0.38 0.010 260);
+  --text-muted: oklch(0.46 0.010 260);
+
+  --border-subtle: oklch(0.84 0.008 260);
+  --border-control: oklch(0.56 0.012 260);
+  --border-strong: oklch(0.48 0.014 260);
+
+  --scrollbar-thumb: oklch(0.25 0.008 260 / 0.22);
+  --scrollbar-thumb-hover: oklch(0.20 0.008 260 / 0.40);
+  --scrollbar-thumb-active: oklch(0.15 0.008 260 / 0.54);
+
+  --status-watching-bg: oklch(0.93 0.03 245);
+  --status-watching-text: oklch(0.32 0.10 245);
+  --status-watching-border: oklch(0.75 0.06 245);
+
+  --status-planned-bg: oklch(0.93 0.04 80);
+  --status-planned-text: oklch(0.35 0.09 75);
+  --status-planned-border: oklch(0.75 0.07 80);
+
+  --status-completed-bg: oklch(0.93 0.04 155);
+  --status-completed-text: oklch(0.30 0.09 155);
+  --status-completed-border: oklch(0.74 0.07 155);
+
+  --status-dropped-bg: oklch(0.93 0.03 25);
+  --status-dropped-text: oklch(0.36 0.11 25);
+  --status-dropped-border: oklch(0.76 0.07 25);
+
+  --shadow-floating: 0 20px 44px oklch(0.18 0.010 260 / 0.18);
+
+  /* Tactile 3D Pill & Surface Volume */
+  --pill-surface: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.95 0.005 260) 100%);
+  --pill-surface-hover: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.92 0.006 260) 100%);
+  --pill-shadow: inset 0 1px 0 oklch(1 0 0 / 0.9), inset 0 -1px 0 oklch(0 0 0 / 0.08), 0 2px 8px oklch(0.18 0.01 260 / 0.10);
+  --pill-shadow-hover: inset 0 1px 0 oklch(1 0 0), inset 0 -1px 0 oklch(0 0 0 / 0.10), 0 4px 12px oklch(0.18 0.01 260 / 0.14);
+  --pill-cta-shadow: inset 0 1px 0 oklch(1 0 0 / 0.8), inset 0 -1px 0 oklch(0 0 0 / 0.14), 0 4px 14px oklch(0.18 0.01 260 / 0.20);
+  --pill-accent-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), inset 0 -1px 0 oklch(0 0 0 / 0.20), 0 3px 10px oklch(0.18 0.01 260 / 0.18);
+  --hero-pill-surface: linear-gradient(180deg, oklch(0.30 0.010 260 / 0.78) 0%, oklch(0.22 0.010 260 / 0.84) 100%);
+  --hero-pill-surface-hover: linear-gradient(180deg, oklch(0.35 0.012 260 / 0.86) 0%, oklch(0.26 0.010 260 / 0.90) 100%);
+  --hero-pill-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), inset 0 -1px 0 oklch(0 0 0 / 0.38), 0 4px 14px oklch(0.04 0.005 260 / 0.42);
+
+  /* Skeleton shimmer surfaces */
+  --skeleton-base: oklch(0.89 0.006 260);
+  --skeleton-highlight: oklch(0.95 0.004 260);
+  --skeleton-hero-base: oklch(0.26 0.014 255 / 0.65);
+  --skeleton-hero-highlight: oklch(0.36 0.016 255 / 0.82);
+}
+
+/* System Accents — Active sidebar selection & primary buttons */
+:root,
+[data-accent="cobalt"] {
+  --accent-primary: oklch(0.50 0.19 252);
+  --accent-hover: oklch(0.46 0.19 252);
+  --accent-subtle: oklch(0.25 0.05 252);
+  --accent-border: oklch(0.48 0.11 252);
+  --accent-text: oklch(0.82 0.11 252);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-theme="light"][data-accent="cobalt"],
+[data-theme="light"]:not([data-accent]) {
+  --accent-primary: oklch(0.50 0.19 252);
+  --accent-hover: oklch(0.45 0.19 252);
+  --accent-subtle: oklch(0.92 0.04 252);
+  --accent-border: oklch(0.70 0.09 252);
+  --accent-text: oklch(0.38 0.14 252);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-accent="amber"] {
+  --accent-primary: oklch(0.76 0.14 74);
+  --accent-hover: oklch(0.80 0.14 74);
+  --accent-subtle: oklch(0.25 0.04 74);
+  --accent-border: oklch(0.48 0.09 74);
+  --accent-text: oklch(0.84 0.12 74);
+  --accent-on-primary: oklch(0.14 0.015 74);
+}
+
+[data-theme="light"][data-accent="amber"] {
+  --accent-primary: oklch(0.45 0.12 65);
+  --accent-hover: oklch(0.40 0.12 65);
+  --accent-subtle: oklch(0.92 0.04 74);
+  --accent-border: oklch(0.68 0.09 74);
+  --accent-text: oklch(0.36 0.11 65);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-accent="crimson"] {
+  --accent-primary: oklch(0.54 0.19 22);
+  --accent-hover: oklch(0.49 0.19 22);
+  --accent-subtle: oklch(0.25 0.05 22);
+  --accent-border: oklch(0.48 0.10 22);
+  --accent-text: oklch(0.84 0.11 22);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-theme="light"][data-accent="crimson"] {
+  --accent-primary: oklch(0.48 0.18 22);
+  --accent-hover: oklch(0.43 0.18 22);
+  --accent-subtle: oklch(0.93 0.03 22);
+  --accent-border: oklch(0.72 0.08 22);
+  --accent-text: oklch(0.39 0.15 22);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-accent="emerald"] {
+  --accent-primary: oklch(0.50 0.14 158);
+  --accent-hover: oklch(0.45 0.14 158);
+  --accent-subtle: oklch(0.24 0.04 158);
+  --accent-border: oklch(0.46 0.08 158);
+  --accent-text: oklch(0.84 0.10 158);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+[data-theme="light"][data-accent="emerald"] {
+  --accent-primary: oklch(0.44 0.12 158);
+  --accent-hover: oklch(0.39 0.12 158);
+  --accent-subtle: oklch(0.92 0.04 158);
+  --accent-border: oklch(0.70 0.07 158);
+  --accent-text: oklch(0.34 0.10 158);
+  --accent-on-primary: oklch(0.99 0 0);
+}
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--surface-window);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Native macOS app feel: prevent accidental UI text selection */
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Native macOS Overlay Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

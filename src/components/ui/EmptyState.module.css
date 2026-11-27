@@ -1,0 +1,55 @@
+.emptyCard {
+  padding: var(--space-12) var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--surface-raised) 96%, white 4%) 0%,
+    var(--surface-raised) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.10),
+    var(--shadow-floating);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.emptyIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-surface);
+  border: 1px solid oklch(1 0 0 / 0.09);
+  box-shadow: var(--pill-shadow);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-1);
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.emptyDescription {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

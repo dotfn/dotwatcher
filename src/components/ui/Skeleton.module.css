@@ -1,0 +1,238 @@
+/* ==========================================================================
+   DotWatcher Skeleton System — OKLCH Shimmer Placeholders
+   ========================================================================== */
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  display: block;
+  background-color: var(--skeleton-base);
+  background-image: linear-gradient(
+    105deg,
+    var(--skeleton-base) 28%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 72%
+  );
+  background-size: 220% 100%;
+  animation: skeletonShimmer 1.55s ease-in-out infinite;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.toneHero {
+  background-color: var(--skeleton-hero-base);
+  background-image: linear-gradient(
+    105deg,
+    var(--skeleton-hero-base) 28%,
+    var(--skeleton-hero-highlight) 50%,
+    var(--skeleton-hero-base) 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+.radiusSm {
+  border-radius: var(--radius-sm);
+}
+
+.radiusMd {
+  border-radius: var(--radius-md);
+}
+
+.radiusLg {
+  border-radius: var(--radius-lg);
+}
+
+.radiusXl {
+  border-radius: var(--radius-xl);
+}
+
+.radiusPill {
+  border-radius: var(--radius-pill);
+}
+
+.radiusCircle {
+  border-radius: 50%;
+}
+
+/* 1. Poster Card Skeleton (matches MediaCard & Discovery cards) */
+.posterCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.posterBox {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+}
+
+.posterMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 2px 0;
+}
+
+/* 2. Hero Banner Skeleton (matches .heroBanner in App.module.css) */
+.heroBanner {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-xl);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    135deg,
+    var(--hero-surface-start) 0%,
+    var(--hero-surface-mid) 45%,
+    var(--hero-surface-end) 100%
+  );
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), var(--shadow-floating);
+  overflow: hidden;
+}
+
+.heroTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heroArrows {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.heroBottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 520px;
+  padding-bottom: var(--space-4);
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* 3. Continue Watching 16:9 Card Skeleton */
+.continueCard {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  overflow: hidden;
+}
+
+.continueTopAction {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+/* 4. Episode Row Skeleton (matches .epRow in DetailModal.module.css) */
+.episodeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+.episodeInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 5. Streaming Provider Chips Skeleton */
+.providerRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.providerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+/* 6. AI Editorial Recommendation Card Skeleton */
+.aiCard {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  background: var(--surface-raised);
+}
+
+.aiPoster {
+  width: 106px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md);
+}
+
+.aiBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiFooter {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+}

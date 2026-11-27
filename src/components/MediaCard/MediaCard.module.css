@@ -1,0 +1,313 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardCompleted .posterWrap {
+  border-color: var(--status-completed-border);
+}
+
+.cardWatching .posterWrap {
+  border-color: var(--accent-border);
+}
+
+.cardPlanned .posterWrap {
+  border-color: var(--status-planned-border);
+}
+
+.cardDropped .posterWrap {
+  opacity: 0.72;
+}
+
+.posterWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-raised);
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.card:hover .posterWrap {
+  transform: scale(1.015);
+  border-color: var(--border-strong);
+}
+
+.preset1 {
+  background: linear-gradient(
+    160deg,
+    var(--art-1-start) 0%,
+    var(--art-1-end) 100%
+  );
+}
+
+.preset2 {
+  background: linear-gradient(
+    160deg,
+    var(--art-2-start) 0%,
+    var(--art-2-end) 100%
+  );
+}
+
+.preset3 {
+  background: linear-gradient(
+    160deg,
+    var(--art-3-start) 0%,
+    var(--art-3-end) 100%
+  );
+}
+
+.preset4 {
+  background: linear-gradient(
+    160deg,
+    var(--art-4-start) 0%,
+    var(--art-4-end) 100%
+  );
+}
+
+.posterButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 0;
+}
+
+.posterImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.posterArtwork {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.artworkTop {
+  padding-top: var(--space-8);
+}
+
+.appleTvTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hero-text-secondary);
+}
+
+.artworkBottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.artworkDisplayTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--hero-text-primary);
+}
+
+.artworkOriginal {
+  font-size: 12px;
+  color: var(--hero-text-secondary);
+}
+
+.artworkSub {
+  font-size: 12px;
+  color: var(--hero-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.posterTopRow {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.topBadgeRow {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.topRightActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.progressTrack {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  height: 4px;
+  background-color: var(--hero-glass-bg);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--hero-pill-bg);
+}
+
+.statusBottomStrip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.strip_completed {
+  background-color: var(--status-completed-text);
+}
+
+.strip_planned {
+  background-color: var(--status-planned-text);
+}
+
+.strip_watching {
+  background-color: var(--accent-primary);
+}
+
+.strip_dropped {
+  background-color: var(--status-dropped-text);
+}
+
+.captionBar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.captionTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.captionMain {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.titleBtn {
+  text-align: left;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subMetaRow {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.epMeta {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardQuickControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.stepBtn {
+  min-width: 56px;
+  font-family: var(--font-mono);
+  gap: var(--space-1);
+}
+
+.stepBtn:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent-primary) 90%, white 10%) 0%,
+    var(--accent-primary) 100%
+  );
+  border-color: oklch(1 0 0 / 0.18);
+  box-shadow: var(--pill-accent-shadow);
+  color: var(--accent-on-primary);
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .favBtn {
+    width: 44px;
+    height: 44px;
+  }
+  .titleBtn {
+    min-height: 44px;
+  }
+  .cardQuickControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.stepBtn {
+    min-height: 44px;
+    min-width: 64px;
+  }
+}

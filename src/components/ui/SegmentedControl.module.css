@@ -1,0 +1,79 @@
+.track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  flex-shrink: 0;
+}
+
+.variant_surface {
+  background: var(--pill-surface);
+  box-shadow: var(--pill-shadow);
+}
+
+.variant_heroGlass {
+  background: var(--hero-pill-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: oklch(1 0 0 / 0.10);
+  box-shadow: var(--hero-pill-shadow);
+}
+
+.segmentBtn {
+  position: relative;
+  height: 30px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.variant_surface .segmentBtn {
+  color: var(--text-secondary);
+}
+
+.variant_surface .segmentBtn:hover {
+  color: var(--text-primary);
+}
+
+.variant_heroGlass .segmentBtn {
+  color: var(--hero-text-secondary);
+}
+
+.variant_heroGlass .segmentBtn:hover {
+  color: var(--hero-text-primary);
+}
+
+.segmentBtnInner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activeBg {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent-primary) 92%, white 8%) 0%,
+    var(--accent-primary) 100%
+  );
+  box-shadow: var(--pill-accent-shadow);
+  z-index: 0;
+}
+
+.activeText {
+  color: var(--accent-on-primary) !important;
+}
