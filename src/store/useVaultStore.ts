@@ -16,6 +16,7 @@ import {
   normalizeVault,
   saveVaultToDisk,
 } from '../services/vault';
+import { scheduleAutoBackup } from '../services/backup';
 import {
   countWatchedEpisodes,
   formatEpisodeCode,
@@ -126,6 +127,8 @@ export const useVaultStore = create<VaultStoreState>((set, get) => ({
       hydrated: true,
       onboardingOpen: !loaded.preferences.onboardingCompleted,
     });
+    // Daily backup on launch (no-op when disabled or already up to date).
+    scheduleAutoBackup(3_000);
   },
 
   setActiveTab: (activeTab) =>

@@ -14,6 +14,7 @@ Construida con **Tauri v2**, **React 19**, **TypeScript** y **Rust**, con estét
   - **OpenAI**, **Anthropic Claude**, **OpenRouter** o cualquier endpoint OpenAI-compatible
   - **IA local 100% offline** con autodetección de **Ollama** (con descarga integrada de modelos) y **LM Studio**
 - **Respaldo portátil:** Exporta e importa tu biblioteca completa en formato JSON.
+- **Respaldo automático en la nube que elijas:** En *Configuración → Respaldo automático* elegí una carpeta sincronizada (iCloud Drive, Dropbox, Google Drive). DotWatcher guarda ahí una copia por día (`dotwatcher-backup-AAAA-MM-DD.json`), la actualiza cuando cambia tu biblioteca y conserva las últimas N. Las copias no incluyen tus API Keys ni el log de IA, y el vault original nunca sale de tu equipo. Desde ahí también podés restaurar un respaldo, con confirmación y una copia local previa.
 
 ---
 
