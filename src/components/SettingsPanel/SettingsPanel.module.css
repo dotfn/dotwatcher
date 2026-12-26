@@ -160,6 +160,7 @@
 .rowLabels {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .rowTitle {
@@ -703,4 +704,94 @@
   height: 100%;
   background: var(--accent-primary);
   transition: width 0.2s ease;
+}
+
+/* ── Automatic backup group ─────────────────────────────────────────── */
+.backupFolderLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.backupFolderName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.backupHint {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.restoreConfirm {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--status-dropped-bg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  outline: none;
+}
+.restoreConfirm:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-primary);
+}
+.restoreConfirmHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--status-dropped-text);
+}
+.restoreFacts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-2) var(--space-4);
+}
+.restoreFacts div {
+  min-width: 0;
+}
+.restoreFacts dt {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.restoreFacts dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.restoreDelta {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.restoreNote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+.restoreActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.restoreFacts .restoreFactWide {
+  grid-column: 1 / -1;
+}
+.backupFeedback {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.backupFeedback > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }

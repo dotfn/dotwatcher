@@ -16,6 +16,7 @@ export interface PillButtonProps
   variant?: PillButtonVariant;
   size?: PillButtonSize;
   iconOnly?: boolean;
+  ref?: React.Ref<HTMLButtonElement>;
 }
 
 /**

@@ -34,6 +34,7 @@ import { EXTERNAL_LINKS, openExternalUrl } from '../../utils/externalLink';
 import { CustomSelect, SelectOption } from '../CustomSelect/CustomSelect';
 import { PillButton, ProviderChipsSkeleton, SegmentedControl } from '../ui';
 import { AiSettingsGroup } from './AiSettingsGroup';
+import { BackupSettingsGroup } from './BackupSettingsGroup';
 import styles from './SettingsPanel.module.css';
 
 interface SettingsPanelProps {
@@ -794,6 +795,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
         )}
       </section>
+
+      {/* Group 5: Automatic backup to a synced folder */}
+      <BackupSettingsGroup vault={vault} onImportVault={onImportVault} />
     </section>
   );
 };

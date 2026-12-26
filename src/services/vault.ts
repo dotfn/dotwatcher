@@ -14,6 +14,7 @@ import {
   normalizeToFiveStarScale,
   todayIsoDate,
 } from '../utils/format';
+import { scheduleAutoBackup } from './backup';
 
 const LOCAL_STORAGE_KEY = 'dotwatcher_vault_v1';
 
@@ -136,6 +137,7 @@ async function persistVaultNow(vault: VaultDatabase): Promise<void> {
   if (isTauriRuntime()) {
     try {
       await invoke('save_vault', { payload });
+      scheduleAutoBackup();
     } catch (err) {
       console.error('Error guardando archivo en Tauri:', err);
     }

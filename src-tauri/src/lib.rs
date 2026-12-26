@@ -7,6 +7,8 @@ use std::process::Command;
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager};
 
+mod backup;
+
 fn resolve_db_path(app: &AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
@@ -923,6 +925,7 @@ fn open_external_url(url: String) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             load_vault,
             save_vault,
@@ -936,7 +939,12 @@ pub fn run() {
             ai_gateway_chat_stream,
             append_ai_log,
             get_ai_log_path,
-            open_external_url
+            open_external_url,
+            backup::backup_get_status,
+            backup::backup_update_config,
+            backup::backup_run,
+            backup::backup_read_file,
+            backup::backup_create_restore_point
         ])
         .run(tauri::generate_context!())
         .expect("error while running DotWatcher tauri application");
