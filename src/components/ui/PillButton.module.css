@@ -1,6 +1,6 @@
 .pill {
   border-radius: var(--radius-pill);
-  border: 1px solid oklch(1 0 0 / 0.09);
+  border: 1px solid var(--pill-border);
   font-weight: 600;
   white-space: nowrap;
   display: inline-flex;
@@ -10,6 +10,7 @@
   flex-shrink: 0;
   transition:
     background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out),
     filter var(--duration-fast) var(--ease-out),
@@ -118,12 +119,18 @@
 .variant_accent {
   background: linear-gradient(
     180deg,
-    color-mix(in oklch, var(--accent-primary) 90%, white 10%) 0%,
-    var(--accent-primary) 100%
+    color-mix(in oklch, var(--accent-primary) 88%, white 12%) 0%,
+    var(--accent-primary) 55%,
+    color-mix(in oklch, var(--accent-primary) 92%, black 8%) 100%
   );
-  border-color: oklch(1 0 0 / 0.18);
+  border-color: oklch(1 0 0 / 0.20);
   box-shadow: var(--pill-accent-shadow);
   color: var(--accent-on-primary);
+}
+
+.variant_accent:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: var(--pill-accent-shadow-hover);
 }
 
 .variant_completed {
@@ -137,6 +144,11 @@
   color: var(--status-completed-text);
 }
 
+.variant_completed:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: var(--pill-shadow-hover);
+}
+
 .variant_danger {
   background: linear-gradient(
     180deg,
@@ -147,4 +159,9 @@
   box-shadow: var(--pill-shadow);
   color: var(--status-dropped-text);
   font-weight: 700;
+}
+
+.variant_danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: var(--pill-shadow-hover);
 }

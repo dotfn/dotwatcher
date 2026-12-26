@@ -83,6 +83,104 @@ export function calculateProgressPercent(item: LibraryItem): number {
   return Math.min(100, Math.round((watched / total) * 100));
 }
 
+export interface SeasonProgressSlice {
+  seasonNumber: number;
+  name: string;
+  watched: number;
+  total: number;
+  completed: boolean;
+  isCurrent: boolean;
+  percent: number;
+}
+
+export interface SeriesProgressSummary {
+  seasons: SeasonProgressSlice[];
+  nextSeason: number;
+  nextEpisode: number;
+  currentSeasonWatched: number;
+  currentSeasonTotal: number;
+  remainingInSeason: number;
+  totalWatched: number;
+  totalEpisodes: number;
+  totalRemaining: number;
+  totalPercent: number;
+}
+
+export function getSeriesProgressSummary(
+  item: LibraryItem
+): SeriesProgressSummary {
+  const next = getNextEpisodeToWatch(item);
+  const map = item.watchedEpisodesMap || {};
+  const hasMapEntries = Object.values(map).some(Boolean);
+
+  const rawSeasons =
+    item.seasons && item.seasons.length > 0
+      ? item.seasons
+      : Array.from({ length: Math.max(1, item.totalSeasons || 1) }, (_, idx) => {
+          const count = Math.max(
+            1,
+            Math.round((item.totalEpisodes || 12) / Math.max(1, item.totalSeasons || 1))
+          );
+          return {
+            seasonNumber: idx + 1,
+            name: `Temporada ${idx + 1}`,
+            episodeCount: count,
+          };
+        });
+
+  const seasons: SeasonProgressSlice[] = rawSeasons.map((s) => {
+    const total = Math.max(1, s.episodeCount || 1);
+    let watched = 0;
+    if (hasMapEntries) {
+      for (let ep = 1; ep <= total; ep++) {
+        if (map[makeEpisodeMapKey(s.seasonNumber, ep)]) watched++;
+      }
+    } else if (s.seasonNumber < (item.currentSeason || 1)) {
+      watched = total;
+    } else if (s.seasonNumber === (item.currentSeason || 1)) {
+      watched = Math.min(total, item.currentEpisode || 0);
+    }
+
+    const completed = watched >= total;
+    return {
+      seasonNumber: s.seasonNumber,
+      name: s.name || `Temporada ${s.seasonNumber}`,
+      watched,
+      total,
+      completed,
+      isCurrent: s.seasonNumber === next.season,
+      percent: Math.min(100, Math.round((watched / total) * 100)),
+    };
+  });
+
+  const currentSlice =
+    seasons.find((s) => s.seasonNumber === next.season) || seasons[0];
+  const sumSeasonEps = seasons.reduce((acc, s) => acc + s.total, 0);
+  const sumSeasonWatched = seasons.reduce((acc, s) => acc + s.watched, 0);
+  const totalEpisodes = Math.max(1, item.totalEpisodes || sumSeasonEps);
+  const totalWatched = Math.min(
+    totalEpisodes,
+    hasMapEntries ? countWatchedEpisodes(item) : sumSeasonWatched
+  );
+  const totalRemaining = Math.max(0, totalEpisodes - totalWatched);
+  const currentSeasonWatched = currentSlice?.watched ?? 0;
+  const currentSeasonTotal = currentSlice?.total ?? 1;
+  const remainingInSeason = Math.max(0, currentSeasonTotal - currentSeasonWatched);
+
+  return {
+    seasons,
+    nextSeason: next.season,
+    nextEpisode: next.episode,
+    currentSeasonWatched,
+    currentSeasonTotal,
+    remainingInSeason,
+    totalWatched,
+    totalEpisodes,
+    totalRemaining,
+    totalPercent: Math.min(100, Math.round((totalWatched / totalEpisodes) * 100)),
+  };
+}
+
 export function getStatusLabel(status: WatchStatus): string {
   switch (status) {
     case 'watching':
@@ -90,9 +188,9 @@ export function getStatusLabel(status: WatchStatus): string {
     case 'planned':
       return 'Por ver';
     case 'completed':
-      return 'Completada';
+      return 'Vista';
     case 'dropped':
-      return 'Abandonada';
+      return 'Dejada';
   }
 }
 

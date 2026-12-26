@@ -17,7 +17,31 @@
 }
 
 .cardDropped .posterWrap {
-  opacity: 0.72;
+  border-color: var(--border-subtle);
+  background: linear-gradient(
+    160deg,
+    var(--surface-overlay) 0%,
+    var(--surface-sunken) 100%
+  );
+}
+
+.cardDropped .posterImg,
+.cardDropped .posterArtwork {
+  filter: grayscale(0.88) brightness(0.62) contrast(0.92);
+  transition: filter var(--duration-fast) var(--ease-out);
+}
+
+.cardDropped:hover .posterImg,
+.cardDropped:hover .posterArtwork {
+  filter: grayscale(0.58) brightness(0.76) contrast(0.96);
+}
+
+.cardDropped .progressFill {
+  opacity: 0.45;
+}
+
+.cardDropped .title {
+  color: var(--text-secondary);
 }
 
 .posterWrap {
@@ -139,13 +163,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: 6px;
   pointer-events: none;
   z-index: 2;
 }
 
 .topBadgeRow {
   min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
   display: flex;
   align-items: center;
 }

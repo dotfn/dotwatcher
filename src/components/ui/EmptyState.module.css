@@ -1,7 +1,7 @@
 .emptyCard {
   padding: var(--space-12) var(--space-6);
   border-radius: var(--radius-xl);
-  border: 1px solid oklch(1 0 0 / 0.08);
+  border: 1px solid var(--surface-hairline);
   background: linear-gradient(
     180deg,
     color-mix(in oklch, var(--surface-raised) 96%, white 4%) 0%,
@@ -22,7 +22,7 @@
   height: 44px;
   border-radius: var(--radius-pill);
   background: var(--pill-surface);
-  border: 1px solid oklch(1 0 0 / 0.09);
+  border: 1px solid var(--pill-border);
   box-shadow: var(--pill-shadow);
   color: var(--text-secondary);
   display: inline-flex;

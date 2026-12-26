@@ -1,13 +1,17 @@
 .wrapper {
   position: relative;
   display: inline-flex;
+  max-width: 100%;
 }
 
 .trigger {
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-control);
-  background-color: var(--surface-raised);
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0 11px 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--pill-border);
+  background: var(--pill-surface);
+  box-shadow: var(--pill-shadow);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 500;
@@ -17,45 +21,61 @@
   gap: var(--space-3);
   text-align: left;
   transition: border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .trigger:hover {
-  border-color: var(--border-strong);
-  background-color: var(--surface-row-hover);
+  background: var(--pill-surface-hover);
+  border-color: var(--input-border-hover);
+  box-shadow: var(--pill-shadow-hover);
+}
+
+.trigger:active {
+  transform: scale(0.98);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  border-color: color-mix(in oklch, var(--accent-primary) 78%, transparent);
+  box-shadow: var(--pill-shadow-hover), var(--input-focus-ring);
 }
 
 .triggerOpen {
-  border-color: var(--accent-primary);
+  background: var(--pill-surface-hover);
+  border-color: color-mix(in oklch, var(--accent-primary) 78%, transparent);
+  box-shadow: var(--pill-shadow-hover), var(--input-focus-ring);
 }
 
 .triggerPill {
   border-radius: var(--radius-pill);
-  padding: 0 var(--space-4);
-  border: 1px solid oklch(1 0 0 / 0.08);
-  background: var(--pill-surface);
-  box-shadow: var(--pill-shadow);
-}
-
-.triggerPill:hover {
-  background: var(--pill-surface-hover);
-  box-shadow: var(--pill-shadow-hover);
+  padding: 0 12px 0 var(--space-4);
 }
 
 .triggerRow {
-  border-radius: var(--radius-md);
-  background-color: var(--surface-sunken);
+  border-radius: var(--radius-pill);
 }
 
 .selectedText {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chevronBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.trigger:hover .chevronBadge,
+.triggerOpen .chevronBadge {
+  color: var(--text-primary);
 }
 
 .popover {
@@ -66,7 +86,7 @@
   overflow-y: auto;
   padding: var(--space-1);
   border-radius: var(--radius-lg);
-  border: 1px solid oklch(1 0 0 / 0.10);
+  border: 1px solid var(--popover-border);
   background-color: color-mix(in oklch, var(--surface-overlay) 90%, transparent);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -82,7 +102,7 @@
 .optionItem {
   min-height: 32px;
   padding: 0 var(--space-3) 0 var(--space-2);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 13px;
   font-weight: 500;
@@ -91,21 +111,24 @@
   gap: var(--space-2);
   text-align: left;
   white-space: nowrap;
-  transition: background-color var(--duration-fast) var(--ease-out),
+  transition: background var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
-.optionItem:hover {
+.optionSelected {
+  background-color: var(--surface-row-hover);
+  font-weight: 600;
+}
+
+.optionItem:hover,
+.optionItem:focus-visible {
+  outline: none;
   background: linear-gradient(
     180deg,
     color-mix(in oklch, var(--accent-primary) 90%, white 10%) 0%,
     var(--accent-primary) 100%
   );
   color: var(--accent-on-primary);
-}
-
-.optionSelected {
-  font-weight: 600;
 }
 
 .checkCol {

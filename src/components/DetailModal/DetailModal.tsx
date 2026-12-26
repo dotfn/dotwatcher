@@ -375,6 +375,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 <PillButton
                   variant="cta"
                   size="md"
+                  className={styles.nextEpCtaBtn}
                   onClick={handlePrimaryCta}
                 >
                   <Play size={15} fill="currentColor" strokeWidth={2} />
@@ -590,11 +591,22 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                         } ${sDone && !isActive ? styles.seasonTabDone : ''}`}
                         onClick={() => setSelectedSeason(s.seasonNumber)}
                       >
-                        <span>Season {s.seasonNumber}</span>
-                        <span className={styles.seasonTabCount}>
-                          {sWatched}/{s.episodeCount}
+                        <span className={styles.seasonTabName}>
+                          Season {s.seasonNumber}
                         </span>
-                        {sDone && <Check size={12} strokeWidth={2.6} />}
+                        <span className={styles.seasonTabRight}>
+                          <span className={styles.seasonTabCount}>
+                            {sWatched}/{s.episodeCount}
+                          </span>
+                          <span
+                            className={`${styles.seasonTabCheck} ${
+                              sDone ? styles.seasonTabCheckVisible : ''
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <Check size={12} strokeWidth={2.6} />
+                          </span>
+                        </span>
                       </button>
                     );
                   })}
@@ -608,39 +620,48 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                     ? isSeasonReleased(seasonMeta, todayIsoDate())
                     : true;
                   return (
-                    <button
-                      type="button"
-                      className={`${styles.completeSeasonPill} ${
-                        allSeasonWatched ? styles.completeSeasonPillDone : ''
-                      }`}
-                      disabled={!seasonReleased && !allSeasonWatched}
-                      onClick={() =>
-                        handleMarkEntireSeason(
-                          selectedSeason,
-                          episodeCountForSeason
-                        )
-                      }
-                      title={
-                        !seasonReleased && !allSeasonWatched
-                          ? `Season ${selectedSeason} aún no se estrenó`
-                          : allSeasonWatched
-                          ? `Desmarcar todos los episodios de Season ${selectedSeason}`
-                          : `Marcar toda la Season ${selectedSeason} como vista`
-                      }
-                    >
-                      {seasonReleased || allSeasonWatched ? (
-                        <Check size={13} strokeWidth={2.5} />
-                      ) : (
-                        <Clock size={13} strokeWidth={2.3} />
-                      )}
-                      <span>
-                        {!seasonReleased && !allSeasonWatched
-                          ? 'Próxima temporada'
-                          : allSeasonWatched
-                          ? `Season ${selectedSeason} completada`
-                          : `Completar Season ${selectedSeason}`}
+                    <div className={styles.seasonToolbar}>
+                      <span className={styles.seasonToolbarSummary}>
+                        <strong>Season {selectedSeason}</strong>
+                        <span className={styles.seasonToolbarCount}>
+                          {watchedInSelected}/{episodeCountForSeason} episodios vistos
+                        </span>
                       </span>
-                    </button>
+
+                      <button
+                        type="button"
+                        className={`${styles.completeSeasonPill} ${
+                          allSeasonWatched ? styles.completeSeasonPillDone : ''
+                        }`}
+                        disabled={!seasonReleased && !allSeasonWatched}
+                        onClick={() =>
+                          handleMarkEntireSeason(
+                            selectedSeason,
+                            episodeCountForSeason
+                          )
+                        }
+                        title={
+                          !seasonReleased && !allSeasonWatched
+                            ? `Season ${selectedSeason} aún no se estrenó`
+                            : allSeasonWatched
+                            ? `Desmarcar todos los episodios de Season ${selectedSeason}`
+                            : `Marcar toda la Season ${selectedSeason} como vista`
+                        }
+                      >
+                        {seasonReleased || allSeasonWatched ? (
+                          <Check size={13} strokeWidth={2.5} />
+                        ) : (
+                          <Clock size={13} strokeWidth={2.3} />
+                        )}
+                        <span>
+                          {!seasonReleased && !allSeasonWatched
+                            ? 'Próxima temporada'
+                            : allSeasonWatched
+                            ? `Season ${selectedSeason} completada`
+                            : `Completar Season ${selectedSeason}`}
+                        </span>
+                      </button>
+                    </div>
                   );
                 })()}
               </div>
@@ -1088,11 +1109,14 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 );
                 const isPlanned = existing?.status === 'planned';
                 const isDone = existing?.status === 'completed';
+                const isDropped = existing?.status === 'dropped';
 
                 return (
                   <article
                     key={`${rel.tmdbType}-${rel.tmdbId}`}
-                    className={styles.relatedCard}
+                    className={`${styles.relatedCard} ${
+                      isDropped ? styles.relatedCardDropped : ''
+                    }`}
                   >
                     <div className={styles.relatedPosterWrap}>
                       <button
@@ -1120,9 +1144,18 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                               ? styles.relatedBadgePlanned
                               : ''
                           }`}
+                          title={
+                            existing
+                              ? getStatusLabel(existing.status)
+                              : rel.voteAverage > 0
+                              ? formatTmdbFiveStar(rel.voteAverage)
+                              : rel.releaseYear
+                          }
                         >
                           {existing ? (
-                            getStatusLabel(existing.status)
+                            <span className={styles.relatedBadgeText}>
+                              {getStatusLabel(existing.status)}
+                            </span>
                           ) : rel.voteAverage > 0 ? (
                             <>
                               <Star
@@ -1130,10 +1163,14 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                                 strokeWidth={2.4}
                                 fill="currentColor"
                               />
-                              <span>{formatTmdbFiveStar(rel.voteAverage)}</span>
+                              <span className={styles.relatedBadgeText}>
+                                {formatTmdbFiveStar(rel.voteAverage)}
+                              </span>
                             </>
                           ) : (
-                            rel.releaseYear
+                            <span className={styles.relatedBadgeText}>
+                              {rel.releaseYear}
+                            </span>
                           )}
                         </span>
 

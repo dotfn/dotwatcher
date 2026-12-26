@@ -92,15 +92,16 @@ export function HeroBannerSkeleton() {
 export function ContinueCardSkeleton() {
   return (
     <div className={styles.continueCard} aria-hidden="true">
-      <Skeleton
-        width={62}
-        height={28}
-        radius="pill"
-        className={styles.continueTopAction}
-      />
-      <Skeleton width="66%" height={18} radius="sm" />
-      <Skeleton width="42%" height={12} radius="sm" />
-      <Skeleton width="100%" height={4} radius="pill" />
+      <Skeleton className={styles.continueThumb} radius="md" />
+      <div className={styles.continueBody}>
+        <div className={styles.continueTitleRow}>
+          <Skeleton width="34%" height={16} radius="sm" />
+          <Skeleton width={104} height={22} radius="pill" />
+        </div>
+        <Skeleton width="52%" height={12} radius="sm" />
+        <Skeleton width="100%" height={7} radius="pill" />
+      </div>
+      <Skeleton width={74} height={32} radius="pill" />
     </div>
   );
 }

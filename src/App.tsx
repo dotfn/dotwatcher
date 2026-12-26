@@ -17,6 +17,7 @@ import {
   Flame,
   Folder,
   Home,
+  KeyRound,
   Layers,
   Play,
   Plus,
@@ -58,6 +59,7 @@ import {
   formatTmdbFiveStar,
   getCategoryLabel,
   getNextEpisodeToWatch,
+  getSeriesProgressSummary,
   getStatusLabel,
   hasReleasedEpisodesLeft,
   matchesFuzzyQuery,
@@ -423,9 +425,20 @@ export const App: React.FC = () => {
     );
   }, [vault.library]);
 
+  const isHomeSection =
+    activeTab === 'library' &&
+    categoryFilter === 'all' &&
+    tagFilter === 'all' &&
+    !searchQuery.trim();
+
+  const isHomeOverview = isHomeSection;
+
   const statusCounts = useMemo(() => {
     const lib = vault.library;
     const scoped = lib.filter((item) => {
+      if (isHomeSection && item.tmdbType === 'tv') {
+        return false;
+      }
       if (categoryFilter !== 'all' && item.category !== categoryFilter) {
         return false;
       }
@@ -448,7 +461,7 @@ export const App: React.FC = () => {
       tv: lib.filter((i) => i.category === 'tv').length,
       anime: lib.filter((i) => i.category === 'anime').length,
     };
-  }, [vault.library, categoryFilter, tagFilter]);
+  }, [vault.library, isHomeSection, categoryFilter, tagFilter]);
 
   // Hero showcase shows ONLY items from your own watching/planned library
   // that are actively airing or have upcoming releases in real time.
@@ -508,14 +521,6 @@ export const App: React.FC = () => {
     }
   };
 
-  const isHomeSection =
-    activeTab === 'library' &&
-    categoryFilter === 'all' &&
-    tagFilter === 'all' &&
-    !searchQuery.trim();
-
-  const isHomeOverview = isHomeSection;
-
   const effectiveStatusFilter: StatusFilter =
     isHomeSection &&
     statusFilter !== 'unwatched' &&
@@ -527,6 +532,10 @@ export const App: React.FC = () => {
   const filteredLibrary = useMemo(() => {
     return vault.library
       .filter((item) => {
+        if (isHomeSection && item.tmdbType === 'tv') {
+          return false;
+        }
+
         if (effectiveStatusFilter === 'unwatched') {
           if (item.status !== 'watching' && item.status !== 'planned') {
             return false;
@@ -577,6 +586,7 @@ export const App: React.FC = () => {
       });
   }, [
     vault.library,
+    isHomeSection,
     effectiveStatusFilter,
     categoryFilter,
     tagFilter,
@@ -719,6 +729,7 @@ export const App: React.FC = () => {
     const presetIndex = (r.tmdbId % 4) + 1;
     const isCompleted = existing?.status === 'completed';
     const isPlanned = existing?.status === 'planned';
+    const isDropped = existing?.status === 'dropped';
 
     const handleOpenResultDetail = () => {
       if (existing) {
@@ -729,7 +740,12 @@ export const App: React.FC = () => {
     };
 
     return (
-      <article key={rKey} className={styles.tmdbLiveCard}>
+      <article
+        key={rKey}
+        className={`${styles.tmdbLiveCard} ${
+          isDropped ? styles.tmdbCardDropped : ''
+        }`}
+      >
         <div
           className={`${styles.tmdbLivePosterWrap} ${
             styles[`preset${presetIndex}`]
@@ -757,16 +773,31 @@ export const App: React.FC = () => {
           </button>
 
           <div className={styles.tmdbPosterTopRow}>
-            <span className={styles.tmdbLiveTypeBadge}>
+            <span
+              className={styles.tmdbLiveTypeBadge}
+              title={
+                existing
+                  ? getStatusLabel(existing.status)
+                  : r.voteAverage > 0
+                  ? formatTmdbFiveStar(r.voteAverage)
+                  : getCategoryLabel(r.category)
+              }
+            >
               {existing ? (
-                getStatusLabel(existing.status)
+                <span className={styles.tmdbLiveTypeBadgeText}>
+                  {getStatusLabel(existing.status)}
+                </span>
               ) : r.voteAverage > 0 ? (
                 <>
                   <Star size={11} strokeWidth={2.4} fill="currentColor" />
-                  <span>{formatTmdbFiveStar(r.voteAverage)}</span>
+                  <span className={styles.tmdbLiveTypeBadgeText}>
+                    {formatTmdbFiveStar(r.voteAverage)}
+                  </span>
                 </>
               ) : (
-                getCategoryLabel(r.category)
+                <span className={styles.tmdbLiveTypeBadgeText}>
+                  {getCategoryLabel(r.category)}
+                </span>
               )}
             </span>
 
@@ -1835,12 +1866,15 @@ export const App: React.FC = () => {
                         );
                       })()}
 
-                      {/* Apple TV Horizontal Continue Watching Strip */}
+                      {/* Stacked Continue Watching Progress List */}
                       {isHomeOverview && watchingItems.length > 0 && (
                         <section className={styles.shelfSection}>
                           <div className={styles.shelfHeader}>
                             <h2 className={styles.shelfTitle}>
                               <span>Continue Watching</span>
+                              <span className={styles.shelfCountPill}>
+                                {watchingItems.length}
+                              </span>
                               <ChevronRight
                                 size={18}
                                 strokeWidth={2.3}
@@ -1851,73 +1885,209 @@ export const App: React.FC = () => {
 
                           <div className={styles.continueRow}>
                             {watchingItems.map((item, idx) => {
-                              const pct = calculateProgressPercent(item);
                               const backdrop =
                                 getTmdbImageUrl(item.backdropPath, 'w500') ||
                                 getTmdbImageUrl(item.posterPath, 'w500');
                               const preset = ((idx + 1) % 4) + 1;
+                              const isTv = item.tmdbType === 'tv';
+                              const summary = isTv
+                                ? getSeriesProgressSummary(item)
+                                : null;
+                              const nextCode = summary
+                                ? formatEpisodeCode(
+                                    summary.nextSeason,
+                                    summary.nextEpisode
+                                  )
+                                : null;
+                              const showSeasonLabels =
+                                summary !== null && summary.seasons.length <= 8;
 
                               return (
                                 <article
                                   key={item.id}
-                                  className={`${styles.continueCard} ${
-                                    styles[`continuePreset${preset}`]
-                                  }`}
+                                  className={styles.continueCard}
                                 >
                                   <button
                                     type="button"
                                     className={styles.continueCardMain}
                                     onClick={() => setSelectedItemId(item.id)}
                                   >
-                                    {backdrop && (
-                                      <img
-                                        src={backdrop}
-                                        alt=""
-                                        className={styles.continueImg}
-                                        loading="lazy"
-                                        decoding="async"
-                                      />
-                                    )}
-                                    <div className={styles.continueOverlay}>
-                                      <span className={styles.continueTitle}>
-                                        {item.title}
-                                      </span>
-                                      <span className={styles.continueEp}>
-                                        {item.tmdbType === 'tv'
-                                          ? (() => {
-                                              const next =
-                                                getNextEpisodeToWatch(item);
-                                              return `${formatEpisodeCode(
-                                                next.season,
-                                                next.episode
-                                              )} · ${pct}%`;
-                                            })()
-                                          : `${item.runtimeMinutes} min`}
-                                      </span>
-                                    </div>
                                     <div
-                                      className={styles.continueProgressTrack}
+                                      className={`${styles.continueThumb} ${
+                                        styles[`continuePreset${preset}`]
+                                      }`}
                                     >
-                                      <div
-                                        className={styles.continueProgressFill}
-                                        style={{ width: `${pct}%` }}
-                                      />
+                                      {backdrop ? (
+                                        <img
+                                          src={backdrop}
+                                          alt=""
+                                          className={styles.continueImg}
+                                          loading="lazy"
+                                          decoding="async"
+                                        />
+                                      ) : (
+                                        <span
+                                          className={styles.continueThumbFallback}
+                                          aria-hidden="true"
+                                        >
+                                          <Film size={18} strokeWidth={2} />
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    <div className={styles.continueBody}>
+                                      <div className={styles.continueHeaderRow}>
+                                        <span className={styles.continueTitle}>
+                                          {item.title}
+                                        </span>
+                                        {summary && nextCode ? (
+                                          <span className={styles.continueNextPill}>
+                                            <Play
+                                              size={10}
+                                              strokeWidth={2.5}
+                                              fill="currentColor"
+                                            />
+                                            <span>Siguiente {nextCode}</span>
+                                          </span>
+                                        ) : (
+                                          <span className={styles.continueNextPill}>
+                                            <span>
+                                              {getCategoryLabel(item.category)} ·{' '}
+                                              {item.runtimeMinutes} min
+                                            </span>
+                                          </span>
+                                        )}
+                                      </div>
+
+                                      {summary ? (
+                                        <>
+                                          <div className={styles.continueMetaRow}>
+                                            <span className={styles.continueSeasonMeta}>
+                                              Temp {summary.nextSeason} de{' '}
+                                              {summary.seasons.length} ·{' '}
+                                              <strong>
+                                                {summary.currentSeasonWatched}/
+                                                {summary.currentSeasonTotal}
+                                              </strong>{' '}
+                                              en T{summary.nextSeason}
+                                              {summary.remainingInSeason === 1
+                                                ? ' · Último de temp'
+                                                : ` · Faltan ${summary.remainingInSeason}`}
+                                            </span>
+                                            <span className={styles.continueTotalMeta}>
+                                              {summary.totalWatched}/
+                                              {summary.totalEpisodes} eps ·{' '}
+                                              <strong>{summary.totalPercent}%</strong>
+                                            </span>
+                                          </div>
+
+                                          <div
+                                            className={styles.continueSeasonProgress}
+                                            aria-label={`Progreso por temporada de ${item.title}: ${summary.totalPercent}%`}
+                                          >
+                                            <div
+                                              className={
+                                                styles.continueSeasonTrack
+                                              }
+                                            >
+                                              {summary.seasons.map((s) => (
+                                                <div
+                                                  key={s.seasonNumber}
+                                                  className={`${
+                                                    styles.continueSeasonSeg
+                                                  } ${
+                                                    s.isCurrent
+                                                      ? styles.continueSeasonSegCurrent
+                                                      : ''
+                                                  } ${
+                                                    s.completed
+                                                      ? styles.continueSeasonSegDone
+                                                      : ''
+                                                  }`}
+                                                  style={{
+                                                    flexGrow: s.total,
+                                                  }}
+                                                  title={`Temporada ${s.seasonNumber}: ${s.watched}/${s.total} eps (${s.percent}%)`}
+                                                >
+                                                  <div
+                                                    className={`${
+                                                      styles.continueSeasonFill
+                                                    } ${
+                                                      s.completed
+                                                        ? styles.continueSeasonFillDone
+                                                        : s.isCurrent
+                                                        ? styles.continueSeasonFillCurrent
+                                                        : ''
+                                                    }`}
+                                                    style={{
+                                                      width: `${s.percent}%`,
+                                                    }}
+                                                  />
+                                                </div>
+                                              ))}
+                                            </div>
+
+                                            {showSeasonLabels && (
+                                              <div
+                                                className={
+                                                  styles.continueSeasonLabels
+                                                }
+                                              >
+                                                {summary.seasons.map((s) => (
+                                                  <span
+                                                    key={s.seasonNumber}
+                                                    className={`${
+                                                      styles.continueSeasonLabel
+                                                    } ${
+                                                      s.isCurrent
+                                                        ? styles.continueSeasonLabelCurrent
+                                                        : s.completed
+                                                        ? styles.continueSeasonLabelDone
+                                                        : ''
+                                                    }`}
+                                                    style={{
+                                                      flexGrow: s.total,
+                                                    }}
+                                                  >
+                                                    T{s.seasonNumber}
+                                                    {s.completed ? ' ✓' : ''}
+                                                  </span>
+                                                ))}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </>
+                                      ) : (
+                                        <div className={styles.continueMetaRow}>
+                                          <span className={styles.continueSeasonMeta}>
+                                            En curso · {item.releaseYear}
+                                          </span>
+                                        </div>
+                                      )}
                                     </div>
                                   </button>
 
-                                  {item.tmdbType === 'tv' && (
-                                    <button
-                                      type="button"
-                                      className={styles.continueStepBtn}
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        incrementEpisode(item);
-                                      }}
-                                      aria-label={`Sumar episodio a ${item.title}`}
-                                    >
-                                      <Plus size={12} strokeWidth={2.6} />
-                                      <span>1 EP</span>
-                                    </button>
+                                  {isTv && (
+                                    <div className={styles.continueActionCol}>
+                                      <PillButton
+                                        variant="cta"
+                                        size="sm"
+                                        className={styles.continueStepBtn}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          incrementEpisode(item);
+                                        }}
+                                        aria-label={`Marcar ${nextCode || 'siguiente episodio'} de ${item.title} como visto`}
+                                        title={
+                                          nextCode
+                                            ? `Marcar ${nextCode} como visto`
+                                            : `Sumar episodio a ${item.title}`
+                                        }
+                                      >
+                                        <Plus size={13} strokeWidth={2.7} />
+                                        <span>1 EP</span>
+                                      </PillButton>
+                                    </div>
                                   )}
                                 </article>
                               );
@@ -1926,7 +2096,7 @@ export const App: React.FC = () => {
                         </section>
                       )}
 
-                      {/* Library Grid Section (Defaults to Unwatched Queue in Home!) */}
+                      {/* Library Grid Section (Non-episodic queue on Home: movies, documentaries, etc.) */}
                       <section className={styles.shelfSection}>
                         {isHomeOverview && filteredLibrary.length > 0 && (
                           <div className={styles.shelfHeader}>
@@ -1941,11 +2111,15 @@ export const App: React.FC = () => {
                                   ? 'Por ver'
                                   : 'En tu biblioteca'}
                               </span>
+                              <span className={styles.shelfCountPill}>
+                                {filteredLibrary.length}
+                              </span>
                             </h2>
                           </div>
                         )}
 
                         {filteredLibrary.length === 0 ? (
+                          isHomeOverview && watchingItems.length > 0 ? null : (
                           <EmptyState
                             icon={<Film size={20} strokeWidth={2} />}
                             title={
@@ -2004,6 +2178,7 @@ export const App: React.FC = () => {
                               </>
                             }
                           />
+                          )
                         ) : (
                           <>
                             <motion.div
@@ -2086,20 +2261,21 @@ export const App: React.FC = () => {
                             </div>
 
                             {!vault.preferences.tmdbApiKey.trim() ? (
-                              <div className={styles.emptyBox}>
-                                <p className={styles.emptyText}>
-                                  Para buscar en el catálogo global de
-                                  TheMovieDB, agrega tu API Key en
-                                  Configuración.
-                                </p>
-                                <button
-                                  type="button"
-                                  className={styles.macPrimaryBtn}
-                                  onClick={() => setActiveTab('settings')}
-                                >
-                                  Ir a Configuración
-                                </button>
-                              </div>
+                              <EmptyState
+                                icon={<KeyRound size={20} strokeWidth={2} />}
+                                title="Conecta tu API Key de TheMovieDB"
+                                description="Para buscar en el catálogo global de TheMovieDB, agrega tu API Key en Configuración."
+                                actions={
+                                  <PillButton
+                                    variant="accent"
+                                    size="md"
+                                    onClick={() => setActiveTab('settings')}
+                                  >
+                                    <Settings size={14} strokeWidth={2.2} />
+                                    <span>Ir a Configuración</span>
+                                  </PillButton>
+                                }
+                              />
                             ) : liveTmdbError ? (
                               <p className={styles.liveStatusText}>
                                 {liveTmdbError instanceof Error
@@ -2149,23 +2325,21 @@ export const App: React.FC = () => {
                   {activeTab === 'discover' && (
                     <div className={styles.appleTvHome}>
                       {!vault.preferences.tmdbApiKey.trim() ? (
-                        <div className={styles.emptyBox}>
-                          <h3 className={styles.emptyHeading}>
-                            Configura tu API Key de TheMovieDB
-                          </h3>
-                          <p className={styles.emptyText}>
-                            Para explorar tendencias semanales y recomendaciones aclamadas fuera de tu historial, agrega tu API Key en Configuración.
-                          </p>
-                          <div className={styles.emptyActions}>
-                            <button
-                              type="button"
-                              className={styles.macPrimaryBtn}
+                        <EmptyState
+                          icon={<KeyRound size={20} strokeWidth={2} />}
+                          title="Configura tu API Key de TheMovieDB"
+                          description="Para explorar tendencias semanales y recomendaciones aclamadas fuera de tu historial, agrega tu API Key en Configuración."
+                          actions={
+                            <PillButton
+                              variant="accent"
+                              size="md"
                               onClick={() => setActiveTab('settings')}
                             >
-                              Ir a Configuración
-                            </button>
-                          </div>
-                        </div>
+                              <Settings size={14} strokeWidth={2.2} />
+                              <span>Ir a Configuración</span>
+                            </PillButton>
+                          }
+                        />
                       ) : (
                         <section className={styles.shelfSection}>
                           {/* Compact Visual Filter Bar: Format + Context/Rotation + Single-Row Genres */}
@@ -2336,42 +2510,45 @@ export const App: React.FC = () => {
                                 ))}
                               </div>
                             ) : discoverItems.length === 0 ? (
-                              <div className={styles.emptyBox}>
-                                <h3 className={styles.emptyHeading}>
-                                  Sin resultados nuevos con estos filtros
-                                </h3>
-                                <p className={styles.emptyText}>
-                                  {discoverMode === 'foryou'
+                              <EmptyState
+                                icon={<Compass size={20} strokeWidth={2} />}
+                                title="Sin resultados nuevos con estos filtros"
+                                description={
+                                  discoverMode === 'foryou'
                                     ? 'Prueba limpiar los filtros o rotar tus gustos para explorar otras recomendaciones.'
-                                    : 'Prueba cambiar el género, el formato o pasar a la siguiente página.'}
-                                </p>
-                                <div className={styles.emptyActions}>
-                                  {hasActiveDiscoverFilters && (
-                                    <button
-                                      type="button"
-                                      className={styles.macSecondaryBtn}
-                                      onClick={() => {
-                                        setDiscoverMediaType('all');
-                                        setDiscoverGenreId(null);
-                                      }}
-                                    >
-                                      Limpiar filtros
-                                    </button>
-                                  )}
-                                  {discoverMode === 'foryou' &&
-                                    personalSeeds.length > 0 && (
-                                      <button
-                                        type="button"
-                                        className={styles.macSecondaryBtn}
-                                        onClick={() =>
-                                          setSeedRotation((r) => r + 1)
-                                        }
+                                    : 'Prueba cambiar el género, el formato o pasar a la siguiente página.'
+                                }
+                                actions={
+                                  <>
+                                    {hasActiveDiscoverFilters && (
+                                      <PillButton
+                                        variant="glass"
+                                        size="md"
+                                        onClick={() => {
+                                          setDiscoverMediaType('all');
+                                          setDiscoverGenreId(null);
+                                        }}
                                       >
-                                        Rotar gustos
-                                      </button>
+                                        <X size={14} strokeWidth={2.3} />
+                                        <span>Limpiar filtros</span>
+                                      </PillButton>
                                     )}
-                                </div>
-                              </div>
+                                    {discoverMode === 'foryou' &&
+                                      personalSeeds.length > 0 && (
+                                        <PillButton
+                                          variant="accent"
+                                          size="md"
+                                          onClick={() =>
+                                            setSeedRotation((r) => r + 1)
+                                          }
+                                        >
+                                          <RefreshCw size={14} strokeWidth={2.2} />
+                                          <span>Rotar gustos</span>
+                                        </PillButton>
+                                      )}
+                                  </>
+                                }
+                              />
                             ) : (
                               <div
                                 className={`${styles.posterGrid} ${

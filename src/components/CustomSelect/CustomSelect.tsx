@@ -41,9 +41,11 @@ export function CustomSelect<T extends string = string>({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
+    const popWidth = popoverRef.current?.offsetWidth ?? rect.width;
+    const maxLeft = Math.max(16, window.innerWidth - popWidth - 16);
     setCoords({
       top: rect.bottom + 6,
-      left: rect.left,
+      left: Math.min(Math.max(16, rect.left), maxLeft),
       minWidth: rect.width,
     });
   };

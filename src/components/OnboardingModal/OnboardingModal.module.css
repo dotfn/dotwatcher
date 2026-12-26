@@ -458,38 +458,72 @@
 .input {
   flex: 1;
   min-width: 220px;
-  min-height: 38px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-control);
-  background-color: var(--surface-sunken);
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--input-border);
+  background: var(--input-surface);
+  box-shadow: var(--input-shadow);
   color: var(--text-primary);
   font-size: 13px;
   font-family: var(--font-mono);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .inputPlain {
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-control);
-  background-color: var(--surface-sunken);
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--input-border);
+  background: var(--input-surface);
+  box-shadow: var(--input-shadow);
   color: var(--text-primary);
   font-size: 13px;
   width: 165px;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .inputMini {
-  width: 52px;
-  min-height: 36px;
+  width: 54px;
+  min-height: 34px;
   padding: 0 var(--space-2);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-control);
-  background-color: var(--surface-sunken);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--input-border);
+  background: var(--input-surface);
+  box-shadow: var(--input-shadow);
   color: var(--text-primary);
   font-size: 13px;
   text-align: center;
   font-weight: 600;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.input::placeholder,
+.inputPlain::placeholder,
+.inputMini::placeholder {
+  color: var(--text-muted);
+}
+
+.input:hover,
+.inputPlain:hover,
+.inputMini:hover {
+  border-color: var(--input-border-hover);
+  background: var(--input-surface-hover);
+}
+
+.input:focus,
+.inputPlain:focus,
+.inputMini:focus {
+  outline: none;
+  border-color: color-mix(in oklch, var(--accent-primary) 78%, transparent);
+  background: var(--input-surface-focus);
+  box-shadow: var(--input-shadow), var(--input-focus-ring);
 }
 
 .fieldHint {
@@ -547,13 +581,22 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-control);
-  background: var(--surface-raised);
+  border: 1px solid var(--pill-border);
+  background: var(--pill-surface);
+  box-shadow: var(--pill-shadow);
   color: var(--text-primary);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  transition: background var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.localAiPill:hover {
+  background: var(--pill-surface-hover);
+  box-shadow: var(--pill-shadow-hover);
 }
 
 .localAiPillActive {

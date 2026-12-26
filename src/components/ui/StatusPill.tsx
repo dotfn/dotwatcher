@@ -39,18 +39,21 @@ export const StatusPill: React.FC<StatusPillProps> = ({
         type="button"
         className={`${styles.statusPill} ${styles.statusPillBtn} ${styles[status]} ${className}`}
         onClick={onClick}
-        title={title}
+        title={title ?? label}
       >
         {icon}
-        <span>{label}</span>
+        <span className={styles.statusPillLabel}>{label}</span>
       </button>
     );
   }
 
   return (
-    <span className={`${styles.statusPill} ${styles[status]} ${className}`}>
+    <span
+      className={`${styles.statusPill} ${styles[status]} ${className}`}
+      title={title ?? label}
+    >
       {icon}
-      <span>{label}</span>
+      <span className={styles.statusPillLabel}>{label}</span>
     </span>
   );
 };
